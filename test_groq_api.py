@@ -1,5 +1,5 @@
 from services.config import configure_runtime
-from services.llm import _get_client
+from services.llm import _get_client, get_model
 
 
 def main() -> None:
@@ -7,14 +7,14 @@ def main() -> None:
     client = _get_client()
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model=get_model(),
         messages=[
             {
                 "role": "user",
                 "content": "what is the capital of France?", # Reply with exactly: Groq API works.
             }
         ],
-        max_tokens=10,
+        max_tokens=512,
         temperature=0,
     )
 

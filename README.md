@@ -75,7 +75,7 @@ flowchart TD
 | Orchestration | LangChain 0.3 |
 | Embeddings | HuggingFace `BAAI/bge-small-en-v1.5` (local, free) |
 | Vector store | ChromaDB (embedded, persisted to disk) |
-| LLM | Groq `llama-3.3-70b-versatile` (free tier) |
+| LLM | Groq `openai/gpt-oss-20b` by default, set with `GROQ_MODEL` (free tier) |
 | Document parsing | PyPDF, Docx2txt, UnstructuredMarkdownLoader |
 | Package manager | UV |
 | Hosting | Streamlit Community Cloud (free) |
@@ -151,6 +151,7 @@ The app supports both local `.env` files and Streamlit secrets:
 | Variable | Required | Description |
 |---|---|---|
 | `GROQ_API_KEY` | ✅ | Groq API key - get one free at console.groq.com |
+| `GROQ_MODEL` | ❌ | Groq model id (default: `openai/gpt-oss-20b`) |
 | `HF_TOKEN` | ❌ | Optional Hugging Face token for authenticated model downloads |
 | `CHROMA_PERSIST_DIR` | ❌ | Override ChromaDB storage path (default: `./chroma_db`) |
 
@@ -158,6 +159,7 @@ Example `.streamlit/secrets.toml`:
 
 ```toml
 GROQ_API_KEY = "your-groq-api-key"
+GROQ_MODEL = "openai/gpt-oss-20b"
 HF_TOKEN = "your-huggingface-token"
 ```
 

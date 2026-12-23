@@ -16,6 +16,7 @@ def configure_runtime() -> None:
     _configure_huggingface_http()
     _hydrate_env_from_streamlit_secrets(
         "GROQ_API_KEY",
+        "GROQ_MODEL",
         "HF_TOKEN",
         "HUGGINGFACEHUB_API_TOKEN",
     )

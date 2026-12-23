@@ -6,7 +6,7 @@ import streamlit as st
 
 from services.config import configure_runtime, get_secret
 from services.ingestion import clear_all_documents, ingest_file
-from services.llm import stream_answer
+from services.llm import get_model, stream_answer
 from services.vectorstore import similarity_search
 
 configure_runtime()
@@ -154,7 +154,8 @@ with st.sidebar:
     score_threshold = st.slider("Relevance threshold", 0.0, 1.0, 0.25, 0.05)
 
     st.divider()
-    st.caption("🔧 **Stack:** LangChain · ChromaDB · HF BGE · Groq Llama 3")
+    st.caption("🔧 **Stack:** LangChain · ChromaDB · HF BGE · Groq")
+    st.caption(f"🧠 **Model:** {get_model()}")
     st.caption("🚀 **Deploy:** Streamlit Community Cloud")
 
 # ── Main area ──────────────────────────────────────────────────
